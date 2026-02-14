@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Neon Clock</title>
+
+<style>
+    body {
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    #clock {
+        font-size: 120px;
+        font-family: 'Courier New', monospace;
+        color: #00ff66;
+        text-shadow: 0 0 20px #00ff66;
+        letter-spacing: 5px;
+        animation: glow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+        0% { text-shadow: 0 0 8px #00ff66; opacity: 0.9; }
+        100% { text-shadow: 0 0 22px #00ff66; opacity: 1; }
+    }
+
+    /* raqam almashganda bo'linib ko'rinadigan animatsiya */
+    .change {
+        animation: split 0.25s;
+    }
+
+    @keyframes split {
+        0%   { transform: scaleY(1) skewX(0deg);   opacity: 1; }
+        50%  { transform: scaleY(0.3) skewX(10deg); opacity: 0.3; }
+        100% { transform: scaleY(1) skewX(0deg);   opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="clock">00:00:00</div>
+
+<script>
+function updateClock() {
+    let clock = document.getElementById("clock");
+
+    let now = new Date();
+    let h = String(now.getHours()).padStart(2, "0");
+    let m = String(now.getMinutes()).padStart(2, "0");
+    let s = String(now.getSeconds()).padStart(2, "0");
+
+    let newTime = `${h}:${m}:${s}`;
+
+    // Agar vaqt o'zgargan bo'lsa animatsiya qo'shamiz
+    if (clock.innerHTML !== newTime) {
+        clock.classList.add("change");
+        setTimeout(() => clock.classList.remove("change"), 250);
+    }
+
+    clock.innerHTML = newTime;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>

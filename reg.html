@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Registratsiya</title>
+<style>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    font-family:sans-serif;
+}
+.box{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:20px;
+    color:white;
+    width:300px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+}
+button{
+    width:106%;
+    padding:10px;
+    margin: 10px 0;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.message{margin-top:10px;}
+.success{color:#00ffae;}
+.error{color:#ff4b5c;}
+a{color:white;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Registratsiya</h2>
+
+<form id="registerForm">
+<input type="text" id="newUsername" placeholder="Login" required>
+<input type="password" id="newPassword" placeholder="Parol" required>
+<button type="submit">Yaratish</button>
+<div class="message" id="msg"></div>
+</form>
+
+<br>
+<a href="hh.html">Login sahifaga o'tish</a>
+</div>
+
+<script>
+const form = document.getElementById("registerForm");
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("newUsername").value;
+    const password = document.getElementById("newPassword").value;
+
+    if(localStorage.getItem("user_"+username)){
+        msg.textContent = "Bu login mavjud!";
+        msg.className = "message error";
+    } else {
+        localStorage.setItem("user_"+username, password);
+        msg.textContent = "Account yaratildi!";
+        msg.className = "message success";
+
+        setTimeout(()=>{
+            window.location.href = "hh.html";  // TO‘G‘RI YO‘L
+        },1000);
+    }
+});
+</script>
+
+</body>
+</html>

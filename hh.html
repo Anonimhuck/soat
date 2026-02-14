@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+
+<style>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    font-family:sans-serif;
+}
+.box{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:20px;
+    color:white;
+    width:300px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+button{
+    width:106%;
+    padding:10px ;
+    margin: 10px 0;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.message{margin-top:10px;}
+.success{color:#00ffae;}
+.error{color:#ff4b5c;}
+a{color:white;}
+</style>
+
+</head>
+
+<body>
+<div class="box"> 
+    <h2>Login</h2>
+   <!--buyerda login boshlandi-->
+
+<form id="loginForm">
+<input type="text" id="username" placeholder="Login" required><br><br>
+<input type="password" id="password" placeholder="Parol" required><br><br>
+<button type="submit">Kirish</button>
+<p id="message"></p>
+<a href="reg.html">Registratsiya qilish</a>
+</form>
+<script>
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+
+// Agar login bo‘lgan bo‘lsa dashboardga o‘tadi
+if(localStorage.getItem("isLoggedIn") === "true"){
+    window.location.href = "ss.html";
+}
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const savedPassword = localStorage.getItem("user_"+username);
+
+    if(savedPassword && savedPassword === password){
+        localStorage.setItem("isLoggedIn","true");
+        localStorage.setItem("activeUser", username);
+
+        window.location.href = "ss.html"; // TO‘G‘RI YO‘L
+    } else {
+        message.textContent = "Login yoki parol noto‘g‘ri!";
+    }
+});
+</script>
+
+</body>
+</html>
